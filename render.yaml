@@ -1,0 +1,20 @@
+# Render lee este archivo (Blueprint) para crear el servicio. Los secretos NO van aquí.
+services:
+  - type: web
+    name: mi-billetera
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/salud
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRA_EN
+        value: 2h
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_EMAIL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
