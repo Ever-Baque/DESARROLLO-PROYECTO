@@ -1,0 +1,71 @@
+### Peticiones para la extensión "REST Client" de VS Code.
+### Antes: npm start, y en .env complete ADMIN_PASSWORD y DEMO_PASSWORD.
+@base = http://localhost:3000/api
+
+### 1. Login como usuario
+# @name usuario
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{$dotenv DEMO_EMAIL}}", "password": "{{$dotenv DEMO_PASSWORD}}" }
+
+### 2. Login como administrador
+# @name admin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{$dotenv ADMIN_EMAIL}}", "password": "{{$dotenv ADMIN_PASSWORD}}" }
+
+### 3. SIN TOKEN -> 401
+POST {{base}}/categorias
+Content-Type: application/json
+
+{ "nombre": "Mascotas", "icono": "🐶" }
+
+### 4. ROL NO AUTORIZADO (usuario) -> 403
+POST {{base}}/categorias
+Authorization: Bearer {{usuario.response.body.token}}
+Content-Type: application/json
+
+{ "nombre": "Mascotas", "icono": "🐶" }
+
+### 5. ROL AUTORIZADO (administrador) -> 201 (si se repite: 409)
+POST {{base}}/categorias
+Authorization: Bearer {{admin.response.body.token}}
+Content-Type: application/json
+
+{ "nombre": "Mascotas", "icono": "🐶" }
+
+### 6. El usuario registra un gasto -> 201
+# @name gasto
+POST {{base}}/movimientos
+Authorization: Bearer {{usuario.response.body.token}}
+Content-Type: application/json
+
+{ "tipo": "gasto", "cuenta": "banco", "categoria_id": 2, "monto": 12.5, "fecha": "2026-12-27", "descripcion": "Almuerzo" }
+
+### 7. Listar -> 200
+GET {{base}}/movimientos
+Authorization: Bearer {{usuario.response.body.token}}
+
+### 8. Editar -> 200
+PUT {{base}}/movimientos/{{gasto.response.body.id}}
+Authorization: Bearer {{usuario.response.body.token}}
+Content-Type: application/json
+
+{ "tipo": "gasto", "cuenta": "efectivo", "categoria_id": 2, "monto": 15, "fecha": "2026-12-27", "descripcion": "Almuerzo" }
+
+### 9. Datos inválidos -> 400
+POST {{base}}/movimientos
+Authorization: Bearer {{usuario.response.body.token}}
+Content-Type: application/json
+
+{ "tipo": "gasto", "monto": -1 }
+
+### 10. No existe -> 404
+GET {{base}}/movimientos/9999
+Authorization: Bearer {{usuario.response.body.token}}
+
+### 11. Eliminar -> 204
+DELETE {{base}}/movimientos/{{gasto.response.body.id}}
+Authorization: Bearer {{usuario.response.body.token}}
