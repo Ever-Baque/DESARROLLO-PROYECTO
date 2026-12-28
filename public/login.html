@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Billetera - Iniciar sesión</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="login">
+  <main class="contenido-principal tarjeta-login">
+    <div class="header-tarjeta">
+      <div>
+        <h1>💰 Mi Billetera</h1>
+        <p class="subtitulo-tarjeta" id="subtitulo-login">Inicia sesión para ver tus cuentas</p>
+      </div>
+    </div>
+
+    <p id="aviso-login" class="alerta-exito" role="status"></p>
+
+    <form id="formulario-login" class="formulario-contenedor" novalidate>
+      <p id="error-login" class="alerta-error" role="alert" hidden></p>
+      <div class="campo-grupo" id="grupo-nombre" hidden>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" maxlength="60" autocomplete="name">
+      </div>
+      <div class="campo-grupo">
+        <label for="email">Correo</label>
+        <input type="email" id="email" maxlength="120" autocomplete="email" required>
+      </div>
+      <div class="campo-grupo">
+        <label for="password">Contraseña (mínimo 8 caracteres)</label>
+        <input type="password" id="password" maxlength="72" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-primario" id="btn-entrar">Entrar</button>
+      <button type="button" id="btn-cambiar-modo" class="enlace-cancelar">¿No tienes cuenta? Regístrate</button>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

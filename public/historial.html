@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Billetera - Historial</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="historial">
+
+  <div class="layout-dashboard">
+    
+    <!-- MENÚ LATERAL IZQUIERDO -->
+    <aside class="sidebar-lateral">
+      <div class="sidebar-marca">
+        <div class="sidebar-logo" aria-hidden="true">💰</div>
+        <div>
+          <p class="marca-nombre">Mi Billetera</p>
+          <span>Control Financiero</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu" aria-label="Principal">
+        <a href="index.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">🏠</span>
+          <span>INICIO</span>
+        </a>
+        <a href="registrar_movimiento.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">➕</span>
+          <span>REGISTRAR MOVIMIENTO</span>
+        </a>
+        <a href="mis_gastos.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">📊</span>
+          <span>MIS GASTOS</span>
+        </a>
+        <a href="historial.html" class="sidebar-item activo" data-rol="usuario" hidden aria-current="page">
+          <span class="item-icono" aria-hidden="true">📜</span>
+          <span>HISTORIAL</span>
+        </a>
+        <a href="admin.html" class="sidebar-item" data-rol="administrador" hidden>
+          <span class="item-icono" aria-hidden="true">⚙️</span>
+          <span>ADMINISTRACIÓN</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-sesion">
+        <p id="usuario-sesion" class="sesion-nombre"></p>
+        <button type="button" id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL: HISTORIAL -->
+    <main class="contenido-principal">
+      <p id="error-pagina" class="alerta-error" role="alert" hidden></p>
+      <div class="header-tarjeta">
+        <div>
+          <h1>Historial de Movimientos</h1>
+          <p class="subtitulo-tarjeta">Registro detallado de tus ingresos y gastos</p>
+        </div>
+      </div>
+
+      <!-- Barra con contador y opción de limpiar -->
+      <div class="acciones-historial">
+        <span id="contador-movimientos" class="contador-movimientos">0 movimientos</span>
+        <button id="btn-limpiar-todo" class="btn-limpiar">🗑️ Borrar todo</button>
+      </div>
+
+      <!-- Lista del historial -->
+      <ul id="lista-historial" class="lista-historial-ul">
+        <!-- Generado dinámicamente con JavaScript -->
+      </ul>
+
+      <p id="mensaje-vacio" class="mensaje-vacio">
+        No hay movimientos registrados. ¡Comienza agregando uno en la pestaña <strong>Registrar Movimiento</strong>!
+      </p>
+    </main>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

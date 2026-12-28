@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Billetera - Mis Gastos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="gastos">
+
+  <div class="layout-dashboard">
+    
+    <!-- MENÚ LATERAL IZQUIERDO -->
+    <aside class="sidebar-lateral">
+      <div class="sidebar-marca">
+        <div class="sidebar-logo" aria-hidden="true">💰</div>
+        <div>
+          <p class="marca-nombre">Mi Billetera</p>
+          <span>Control Financiero</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu" aria-label="Principal">
+        <a href="index.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">🏠</span>
+          <span>INICIO</span>
+        </a>
+        <a href="registrar_movimiento.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">➕</span>
+          <span>REGISTRAR MOVIMIENTO</span>
+        </a>
+        <a href="mis_gastos.html" class="sidebar-item activo" data-rol="usuario" hidden aria-current="page">
+          <span class="item-icono" aria-hidden="true">📊</span>
+          <span>MIS GASTOS</span>
+        </a>
+        <a href="historial.html" class="sidebar-item" data-rol="usuario" hidden>
+          <span class="item-icono" aria-hidden="true">📜</span>
+          <span>HISTORIAL</span>
+        </a>
+        <a href="admin.html" class="sidebar-item" data-rol="administrador" hidden>
+          <span class="item-icono" aria-hidden="true">⚙️</span>
+          <span>ADMINISTRACIÓN</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-sesion">
+        <p id="usuario-sesion" class="sesion-nombre"></p>
+        <button type="button" id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL: MIS GASTOS -->
+    <main class="contenido-principal">
+      <p id="error-pagina" class="alerta-error" role="alert" hidden></p>
+      <div class="header-tarjeta">
+        <div>
+          <h1>Mis gastos</h1>
+          <p class="subtitulo-tarjeta">Billetera Digital y Control Financiero</p>
+        </div>
+      </div>
+
+      <!-- Filtros de tiempo -->
+      <section class="filtros-tiempo" id="filtros-tiempo">
+        <button class="pildora-tiempo" aria-pressed="false" data-filtro="semana">Esta semana</button>
+        <button class="pildora-tiempo" aria-pressed="false" data-filtro="mes">Este mes</button>
+        <button class="pildora-tiempo" aria-pressed="false" data-filtro="6meses">6 meses</button>
+        <button class="pildora-tiempo activa" aria-pressed="true" data-filtro="ano">✓ Este año</button>
+      </section>
+
+      <!-- Tarjeta Total Gastado + Gráfico de barras -->
+      <section class="tarjeta-grafico-gastos">
+        <div class="encabezado-tarjeta-gasto">
+          <div>
+            <span class="texto-secundario">Total gastado</span>
+            <h2 id="total-gastado-periodo">$ 0,00</h2>
+          </div>
+          <button class="btn-recargar" id="btn-recargar" title="Recargar" aria-label="Recargar datos">↻</button>
+        </div>
+
+        <!-- Gráfico: gasto de cada mes del año actual (datos reales) -->
+        <div class="grafico-barras-contenedor">
+          <div class="eje-y">
+            <span id="eje-maximo">$0</span>
+            <span>$0</span>
+          </div>
+          <ul class="barras-fila" id="grafico-barras" aria-label="Gastos por mes del año actual"></ul>
+        </div>
+
+        <div class="eje-x">
+          <span id="eje-inicio"></span>
+          <span id="eje-fin"></span>
+        </div>
+
+        <p class="nota-periodo">El gráfico muestra tus gastos de cada mes del año. Los filtros cambian el total y el top.</p>
+      </section>
+
+      <!-- Mi top de gastos 🏆 -->
+      <section class="bloque-top-gastos">
+        <h3 class="titulo-top-gastos">Mi top de gastos 🏆</h3>
+        
+        <div id="lista-top-gastos" class="lista-top-gastos">
+          <!-- Generado dinámicamente con JavaScript -->
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
