@@ -194,7 +194,10 @@ function fechaDentroDePeriodo(fechaStr, filtro, ahora = new Date()) {
   const fecha = new Date(`${fechaStr}T00:00:00`);
   const dias = (ahora - fecha) / 86400000;
   const limites = { semana: 7, mes: 30, "6meses": 180 };
-  if (filtro === "ano") return fecha.getFullYear() === ahora.getFullYear() || (dias >= 0 && dias <= 365);
+  if (filtro === "ano") return fecha.getFullYear() === ahora.getFullYear();
+  if (filtro === "mes") {
+    return fecha.getFullYear() === ahora.getFullYear() && fecha.getMonth() === ahora.getMonth();
+  }
   return dias >= 0 && dias <= limites[filtro];
 }
 

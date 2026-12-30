@@ -5,8 +5,12 @@ function cargarConfig(env = process.env) {
   if (!env.JWT_SECRET || env.JWT_SECRET.length < 32) {
     throw new Error("Defina JWT_SECRET (mínimo 32 caracteres). Vea .env.example");
   }
+  const puerto = Number(env.PORT);
+  if (env.PORT && (!Number.isInteger(puerto) || puerto < 1 || puerto > 65535)) {
+    throw new Error("PORT debe ser un número entero entre 1 y 65535");
+  }
   return {
-    puerto: Number(env.PORT) || 3000,
+    puerto: puerto || 3000,
     jwtSecret: env.JWT_SECRET,
     jwtExpiraEn: env.JWT_EXPIRA_EN || "2h",
     rutaDb: env.DB_PATH || path.join(__dirname, "..", "data", "billetera.db"),

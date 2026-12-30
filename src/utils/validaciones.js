@@ -17,11 +17,17 @@ function validarMovimiento(cuerpo = {}) {
   const { tipo, cuenta, monto, fecha } = cuerpo;
   const descripcion = texto(cuerpo.descripcion);
   let categoriaId = null;
+  let montoCentavos = null;
 
   if (!TIPOS.includes(tipo)) errores.push("tipo debe ser 'ingreso' o 'gasto'");
   if (!CUENTAS.includes(cuenta)) errores.push("cuenta debe ser 'banco' o 'efectivo'");
   if (typeof monto !== "number" || !Number.isFinite(monto) || Math.round(monto * 100) < 1 || monto > MONTO_MAXIMO) {
     errores.push("monto debe ser un número mayor que 0");
+  } else {
+    montoCentavos = Math.round(monto * 100);
+    if (Math.abs(monto * 100 - montoCentavos) > 0.000001) {
+      errores.push("monto admite máximo dos decimales");
+    }
   }
   if (!esFechaValida(fecha)) errores.push("fecha debe ser válida y tener el formato AAAA-MM-DD");
   if (descripcion.length > 120) errores.push("descripcion admite máximo 120 caracteres");
@@ -32,7 +38,7 @@ function validarMovimiento(cuerpo = {}) {
 
   if (errores.length) return { errores };
   return {
-    datos: { tipo, cuenta, categoriaId, fecha, descripcion, montoCentavos: Math.round(monto * 100) }
+    datos: { tipo, cuenta, categoriaId, fecha, descripcion, montoCentavos }
   };
 }
 

@@ -15,4 +15,12 @@ describe("Pruebas unitarias: validaciones", () => {
     expect(resultado.datos.montoCentavos).toBe(2550);
     expect(resultado.datos.categoriaId).toBeNull();
   });
+
+  test("validarMovimiento rechaza montos con más de dos decimales", () => {
+    const resultado = validarMovimiento({
+      tipo: "ingreso", cuenta: "efectivo", monto: 10.001, fecha: "2026-12-27"
+    });
+
+    expect(resultado.errores).toContain("monto admite máximo dos decimales");
+  });
 });
